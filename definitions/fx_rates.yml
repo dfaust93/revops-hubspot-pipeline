@@ -1,0 +1,18 @@
+# Static FX snapshot — units of foreign currency per 1 USD.
+#
+# Used by the `normalize` stage (run_pipeline.py) to convert non-USD deal
+# `amount` into a USD equivalent, so a pipeline never mixes currencies in a
+# single money sum. A currency that appears on an open deal but is NOT listed
+# here is left unconverted ON PURPOSE — deal_currency_mixed_pipeline then fails
+# loud, prompting someone to add a finance-blessed rate rather than silently
+# mixing currencies.
+#
+# Rates are a snapshot; refresh `as_of` when you update them.
+# NOTE: rates are an INTERIM mid-market snapshot, not a finance-blessed rate.
+# See logic/foundations.md §8. Refresh `as_of` + the rate when finance confirms.
+# Conversion is idempotent (guarded on amount_original), so correcting a rate does
+# NOT re-convert an already-converted deal — reset amount from amount_original first.
+as_of: 2026-07-06
+rates:
+  # Mid-market IDR/USD, ~mid-2026. Interim — pending finance sign-off.
+  IDR: 16230

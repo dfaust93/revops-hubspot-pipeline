@@ -1,0 +1,165 @@
+# Data quality check definitions — DRAFT until ratified with leadership.
+# YAML carries what/threshold/severity/scope; the implementation for each
+# check id lives in src/revops/quality/checks.py. No SQL in this file.
+#
+# severity: error  — corrupts metrics if unfixed
+#           warn   — degrades metric coverage or trust
+#           info   — worth knowing, not blocking
+# scope:    open | closed | all  (which deals the check examines)
+# threshold.max_fail_pct: above this, the check's status is FAIL (vs PASS-with-findings)
+# gate:     when true AND status is FAIL AND severity is error, the runner
+#           exits non-zero in --strict mode. All gates stay false until
+#           definitions are ratified.
+
+version: 1
+
+defaults:
+  enabled: true
+  gate: false
+
+checks:
+  - id: deal_missing_amount
+    entity: deal
+    scope: open
+    severity: error
+    description: Open deal has NULL or zero amount — excluded from all value metrics
+    threshold: {max_fail_pct: 5}
+
+  - id: deal_close_date_past
+    entity: deal
+    scope: open
+    severity: error
+    description: Open deal with close date in the past — forecast is stale
+    threshold: {max_fail_pct: 10}
+
+  - id: deal_close_date_missing
+    entity: deal
+    scope: open
+    severity: warn
+    description: Open deal with no close date — cannot be forecast
+    threshold: {max_fail_pct: 20}
+
+  - id: deal_unassigned_owner
+    entity: deal
+    scope: open
+    severity: warn
+    description: Deal has no owner — nobody is accountable
+    threshold: {max_fail_pct: 5}
+
+  - id: deal_no_company
+    entity: deal
+    scope: open
+    severity: warn
+    description: Deal not associated with a company — segmentation impossible
+    threshold: {max_fail_pct: 15}
+
+  - id: deal_missing_probability
+    entity: deal
+    scope: open
+    severity: warn
+    description: Open deal with no probability — weighted forecast falls back to 50%
+    threshold: {max_fail_pct: 30}
+
+  - id: deal_in_legacy_stage
+    entity: deal
+    scope: open
+    severity: error
+    description: Open deal sitting in an archived/legacy stage — invisible to reps
+    threshold: {max_fail_pct: 0}
+    gate: true   # currently green — gated to catch regressions
+
+  - id: deal_currency_missing
+    entity: deal
+    scope: open
+    severity: warn
+    description: Deal has an amount but no currency
+    threshold: {max_fail_pct: 10}
+
+  - id: deal_currency_mixed_pipeline
+    entity: pipeline
+    scope: open
+    severity: error
+    description: >
+      Multiple currencies among open deals in one pipeline — summing amounts
+      silently mixes currencies and corrupts every value metric
+    threshold: {max_fail_pct: 0}
+    # UNGATED (2026-07-06): was gate:true on the false premise this "currently
+    # passes" (it was already failing 1/7 pipelines the day the gate was added,
+    # blocking every subsequent run). analytics/pipeline.py + velocity.py now
+    # quarantine non-USD face values out of every SUM/AVG (see 21e0dd2,
+    # logic/foundations.md §8) — but dashboard_app/data.py's deals_base() still
+    # reads raw, unquarantined `amount`, so that containment is NOT repo-wide.
+    # KNOWN GAPS from ungating this: (1) pages/5_Data_Quality.py's "Gated
+    # failures" KPI/banner keys off `gate`, so it silently stopped counting
+    # this check — it can read "no gated failures" while this is FAIL every
+    # day; (2) no test asserts on check.gate for any check, so nothing catches
+    # an accidental re-gate (reproducing this exact chronic-CI-failure) or an
+    # accidental un-gate of a check that should stay protected.
+    # The check stays enabled as a canary in the scorecard; re-gate once an FX
+    # table lands and the underlying data is remediated.
+
+  - id: deal_terminal_no_closedate
+    entity: deal
+    scope: closed
+    severity: warn
+    description: Closed deal without a close date — breaks velocity and YTD metrics
+    threshold: {max_fail_pct: 5}
+
+  - id: deal_won_flag_mismatch
+    entity: deal
+    scope: all
+    severity: error
+    description: is_won boolean disagrees with stage classification — two sources of truth conflict
+    threshold: {max_fail_pct: 0}
+
+  - id: history_missing
+    entity: deal
+    scope: open
+    severity: warn
+    description: Deal has no stage history rows — days-in-stage falls back to createdate
+    threshold: {max_fail_pct: 10}
+
+  - id: history_current_stage_mismatch
+    entity: deal
+    scope: open
+    severity: error
+    description: Latest stage-history row disagrees with the deal's current stage
+    threshold: {max_fail_pct: 2}
+    gate: true   # currently green — gated to catch regressions
+
+  - id: history_overlapping_intervals
+    entity: deal
+    scope: all
+    severity: warn
+    description: Stage history intervals overlap — durations are double-counted
+    threshold: {max_fail_pct: 2}
+
+  - id: history_negative_dwell
+    entity: deal
+    scope: all
+    severity: error
+    description: Negative days_in_stage in stage history
+    threshold: {max_fail_pct: 0}
+    gate: true   # currently green — gated to catch regressions
+
+  - id: company_duplicate_domain
+    entity: company
+    scope: all
+    severity: warn
+    description: Multiple company records share one domain — account metrics split across duplicates
+    threshold: {max_fail_pct: 5}
+
+  - id: company_duplicate_name
+    entity: company
+    scope: all
+    severity: info
+    description: Companies with the same normalized name (legal suffixes stripped)
+    threshold: {max_fail_pct: 10}
+
+  - id: deal_stale_unmodified
+    entity: deal
+    scope: open
+    severity: warn
+    description: Open deal untouched for 90+ days — likely dead, inflates open pipeline
+    threshold: {max_fail_pct: 20}
+    params: {unmodified_days: 90}

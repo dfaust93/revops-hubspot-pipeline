@@ -1,0 +1,27 @@
+# Pipeline dimension — the live HubSpot sales pipelines (source for dim_pipeline)
+# and the consolidation map recording how deleted/renamed pipelines were folded
+# into a live successor (applied to definitions/stages.yml).
+#
+# 'pipelines' = live only (each has a hubspot_id). 'consolidation' maps a deleted
+# pipeline name -> the live pipeline (or 'Archived') its stage ids were folded into.
+version: 1
+
+pipelines:
+  - {name: Beta,             hubspot_id: '2194500312', display: Beta}
+  - {name: Custom AI Scoring, hubspot_id: '742205573', display: Custom AI Scoring}
+  - {name: Custom Projects,  hubspot_id: '990113',     display: Custom Projects}
+  - {name: Pulse,            hubspot_id: '87530543',   display: Pulse}
+  - {name: Vantage,           hubspot_id: '2191388357', display: Vantage}
+  - {name: Vantage PMF,       hubspot_id: '735660668',  display: Vantage PMF}
+  - {name: Apex Scoring,     hubspot_id: '2185337587', display: Apex Scoring}
+  - {name: ScoreCard,        hubspot_id: '691838056',  display: ScoreCard}
+  - {name: Testing Bant,     hubspot_id: '1803657938', display: Testing Bant}
+
+consolidation:
+  Vantage PH: Vantage
+  vantage TH: Vantage
+  Vantage ID: Vantage
+  pulse PH: Pulse
+  Pulse ID: Pulse
+  Other ID: Archived
+  Default Sales Pipeline: Archived

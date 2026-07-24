@@ -1,0 +1,896 @@
+# Stage taxonomy — single source of truth for pipelines, stage ids,
+# canonical funnel order, and stage classification.
+#
+# Live pipelines come from the HubSpot pipelines API and carry a hubspot_id.
+# Deleted/renamed HubSpot pipelines were FOLDED into their live successor as
+# legacy stages (see definitions/pipelines.yml :: consolidation); their stage ids
+# survive only in historical deal_stage_history. 'Archived' holds folded stage ids
+# with no live successor. legacy: true = archived stage id.
+#
+# class: open | won | lost | stalled
+# order: canonical cross-pipeline funnel position (canonical_orders); null = 99.
+#
+# Edit pipelines.yml + re-run the fold transform; do not re-introduce (deleted) groups.
+
+version: 2
+canonical_orders:
+  1: first_contact
+  2: early_qualification
+  3: discovery
+  4: evaluation
+  5: proposal
+  6: contract
+  7: won
+  8: lost
+  9: on_hold
+  10: stalled
+  11: ghosted
+pipelines:
+- name: Beta
+  hubspot_id: '2194500312'
+  stages:
+  - id: '3516904137'
+    name: Meeting Setup
+    order: 1
+    class: open
+  - id: '3516904138'
+    name: Demo Presented
+    order: 2
+    class: open
+  - id: '3516904139'
+    name: NDA
+    order: 4
+    class: open
+  - id: '3516904140'
+    name: Requirement Definition
+    order: 3
+    class: open
+  - id: '3516904141'
+    name: Free Trial
+    order: 4
+    class: open
+  - id: '3516904143'
+    name: Proposal Submitted
+    order: 5
+    class: open
+  - id: '3516904144'
+    name: Service Agreement
+    order: 6
+    class: open
+  - id: '3516904145'
+    name: On Hold - Revisit Later
+    order: 9
+    class: stalled
+  - id: '3516904147'
+    name: Closed Won
+    order: 7
+    class: won
+  - id: '3516904148'
+    name: Closed Lost
+    order: 8
+    class: lost
+- name: Custom AI Scoring
+  hubspot_id: '742205573'
+  stages:
+  - id: '1079293857'
+    name: Intro Done
+    order: 2
+    class: open
+  - id: '1079293858'
+    name: Requirement Definition
+    order: 3
+    class: open
+  - id: '3511885505'
+    name: Proposal Submitted
+    order: 5
+    class: open
+  - id: '3512357606'
+    name: POC Service Agreement
+    order: 4
+    class: open
+  - id: '3505709759'
+    name: POC
+    order: 4
+    class: open
+  - id: '1078979197'
+    name: Service Implementation Agreement
+    order: 6
+    class: open
+  - id: '3505709760'
+    name: On Hold
+    order: 9
+    class: stalled
+  - id: '3512354526'
+    name: Ghosted
+    order: 11
+    class: stalled
+  - id: '1079293861'
+    name: Closed Won
+    order: 7
+    class: won
+  - id: '1079293862'
+    name: Closed Lost
+    order: 8
+    class: lost
+  - id: '1079293856'
+    name: Appointment Scheduled (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '1079293859'
+    name: Commercials (legacy)
+    order: 5
+    class: open
+    legacy: true
+- name: Custom Projects
+  hubspot_id: '990113'
+  stages:
+  - id: '3546226'
+    name: Connected
+    order: 1
+    class: open
+  - id: '3546228'
+    name: Intro Completed
+    order: 1
+    class: open
+  - id: '168964418'
+    name: NDA
+    order: 4
+    class: open
+  - id: '3546238'
+    name: Requirement Definition
+    order: 3
+    class: open
+  - id: '3546229'
+    name: Proposal Submitted
+    order: 5
+    class: open
+  - id: '168964420'
+    name: Term Sheet
+    order: 5
+    class: open
+  - id: '168964421'
+    name: Service Agreement
+    order: 6
+    class: open
+  - id: '3546231'
+    name: Closed won
+    order: 7
+    class: won
+  - id: '3546232'
+    name: Closed lost
+    order: 8
+    class: lost
+  - id: '70332187'
+    name: Ghosted
+    order: 11
+    class: stalled
+  - id: '70374235'
+    name: Receive Samples (mindox) (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '70349457'
+    name: Free Trial (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '168964419'
+    name: POC (mindox) (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '3544481'
+    name: Pre-Close (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '3546227'
+    name: Pre-Connected (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '3546230'
+    name: Contract Review (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '53496736'
+    name: Connected (sub-stage, legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '13154216'
+    name: Closed Lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: '558178'
+    name: Contract Review 2 (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '51470963'
+    name: Contract (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: '51470964'
+    name: Negotiation (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '51473327'
+    name: Connected (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '51473328'
+    name: Intro Requested (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '51473329'
+    name: Intro Completed (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '51473330'
+    name: Requirements (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '51473331'
+    name: Follow Up (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '51473332'
+    name: Proposal (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '51473333'
+    name: Closed Lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: '53146245'
+    name: Sample Stage (legacy)
+    order: null
+    class: open
+    legacy: true
+- name: Pulse
+  hubspot_id: '87530543'
+  stages:
+  - id: '163533326'
+    name: Meeting Setup
+    order: 1
+    class: open
+  - id: '163533328'
+    name: Demo Completed
+    order: 2
+    class: open
+  - id: '3505565381'
+    name: NDA
+    order: 4
+    class: open
+  - id: '163533329'
+    name: Requirement Gathered
+    order: 2
+    class: open
+  - id: '3506501335'
+    name: Questionnaire
+    order: 3
+    class: open
+  - id: '2259089087'
+    name: Preliminary Quote Submitted
+    order: 3
+    class: open
+  - id: '163533330'
+    name: Proposal Submitted
+    order: 5
+    class: open
+  - id: '2259284714'
+    name: Service Agreement
+    order: 6
+    class: open
+  - id: '163639993'
+    name: Inactive
+    order: 10
+    class: stalled
+  - id: '163533331'
+    name: Closed won
+    order: 7
+    class: won
+  - id: '163533332'
+    name: Closed lost
+    order: 8
+    class: lost
+  - id: '163639992'
+    name: Connected (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '163551052'
+    name: Demo Scheduled (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '1083296616'
+    name: Meeting Setup (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '1083296617'
+    name: Demo Presented (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: '1110320242'
+    name: Questionnaire (legacy)
+    order: 3
+    class: open
+    legacy: true
+  - id: '1083296618'
+    name: NDA (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '1110110210'
+    name: POC (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '1083296619'
+    name: Proposal Stage (legacy)
+    order: 5
+    class: open
+    legacy: true
+  - id: '1083296620'
+    name: Contract Sent (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: '1083210340'
+    name: On Hold - Revisit Later (legacy)
+    order: 9
+    class: stalled
+    legacy: true
+  - id: '1110304122'
+    name: Stalled - Awaiting Direction (legacy)
+    order: 10
+    class: stalled
+    legacy: true
+  - id: '1083210339'
+    name: Closed Won (legacy)
+    order: 7
+    class: won
+    legacy: true
+  - id: '1083296621'
+    name: Closed Lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: '2411854576'
+    name: Connected (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '2411854577'
+    name: Intro Completed (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '2411854578'
+    name: Requirement Gathered (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: '2411854579'
+    name: Demo Completed (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: '2411854580'
+    name: Preliminary Quote Submitted (legacy)
+    order: 3
+    class: open
+    legacy: true
+  - id: '2415850185'
+    name: Proposal Submitted (legacy)
+    order: 5
+    class: open
+    legacy: true
+  - id: '2415850186'
+    name: Contract (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: '2415850187'
+    name: Closed won (legacy)
+    order: 7
+    class: won
+    legacy: true
+  - id: '2415850188'
+    name: Closed lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: '2415850189'
+    name: Inactive (legacy)
+    order: 10
+    class: stalled
+    legacy: true
+- name: Vantage
+  hubspot_id: '2191388357'
+  stages:
+  - id: '3502139091'
+    name: Meeting Setup
+    order: 1
+    class: open
+  - id: '3502139092'
+    name: Demo Presented
+    order: 2
+    class: open
+  - id: '3502139094'
+    name: NDA
+    order: 4
+    class: open
+  - id: '3512359619'
+    name: Requirement Definition
+    order: 3
+    class: open
+  - id: '3502139093'
+    name: Free Trial
+    order: 4
+    class: open
+  - id: '3502139095'
+    name: POC
+    order: 4
+    class: open
+  - id: '3502139096'
+    name: Proposal Submitted
+    order: 5
+    class: open
+  - id: '3502139097'
+    name: Service Agreement
+    order: 6
+    class: open
+  - id: '3502139098'
+    name: On Hold - Revisit Later
+    order: 9
+    class: stalled
+  - id: '3502139099'
+    name: Stalled - Awaiting Direction
+    order: 10
+    class: stalled
+  - id: '3502139100'
+    name: Closed Won
+    order: 7
+    class: won
+  - id: '3502139101'
+    name: Closed Lost
+    order: 8
+    class: lost
+  - id: '1094788154'
+    name: Meeting Setup (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '1094788155'
+    name: Demo Presented (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: '1094788156'
+    name: Free Trial Stage (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '1108219949'
+    name: NDA (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '1096983877'
+    name: POC (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '1094788158'
+    name: Proposal Stage (legacy)
+    order: 5
+    class: open
+    legacy: true
+  - id: '1110283355'
+    name: Contract Sent (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: '1094788157'
+    name: On Hold - Revisit Later (legacy)
+    order: 9
+    class: stalled
+    legacy: true
+  - id: '1106059850'
+    name: Stalled - Awaiting Direction (legacy)
+    order: 10
+    class: stalled
+    legacy: true
+  - id: '1094788159'
+    name: Closed Won (legacy)
+    order: 7
+    class: won
+    legacy: true
+  - id: '1094788160'
+    name: Closed Lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: '239270249'
+    name: Connected (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '239270250'
+    name: Demo Completed (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: '239238749'
+    name: Trial/POC (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '239256708'
+    name: Proposal Submitted (legacy)
+    order: 5
+    class: open
+    legacy: true
+  - id: '239256710'
+    name: Contract (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: '239270254'
+    name: Closed Won (legacy)
+    order: 7
+    class: won
+    legacy: true
+  - id: '239270255'
+    name: Closed Lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: '239256711'
+    name: Inactive (legacy)
+    order: 10
+    class: stalled
+    legacy: true
+  - id: '239256709'
+    name: Negotiation (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '239270251'
+    name: Demo Stage 1 (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '239270252'
+    name: Demo Stage 2 (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '239270253'
+    name: Demo Stage 3 (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '266579305'
+    name: Post-Demo Follow Up (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '947028613'
+    name: Contract Review (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '2413967057'
+    name: Connected (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '2413967058'
+    name: Demo Completed (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: '2413967059'
+    name: Trial/POC (legacy)
+    order: 4
+    class: open
+    legacy: true
+  - id: '2413967060'
+    name: Proposal Submitted (legacy)
+    order: 5
+    class: open
+    legacy: true
+  - id: '2413967061'
+    name: Contract (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: '2413967062'
+    name: Closed Won (legacy)
+    order: 7
+    class: won
+    legacy: true
+  - id: '2413967063'
+    name: Closed Lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: '2413967064'
+    name: Inactive (legacy)
+    order: 10
+    class: stalled
+    legacy: true
+- name: Vantage PMF
+  hubspot_id: '735660668'
+  stages:
+  - id: '1071783279'
+    name: Meeting Setup
+    order: 1
+    class: open
+  - id: '1071783280'
+    name: Demo Presented
+    order: 2
+    class: open
+  - id: '1071933517'
+    name: NDA
+    order: 4
+    class: open
+  - id: '1071783281'
+    name: Requirements Collected
+    order: 3
+    class: open
+  - id: '1071933518'
+    name: Proposal Stage
+    order: 5
+    class: open
+  - id: '1071783283'
+    name: POC
+    order: 4
+    class: open
+  - id: '1110110229'
+    name: Contract Sent
+    order: 6
+    class: open
+  - id: '1110110230'
+    name: On Hold - Revisit Later
+    order: 9
+    class: stalled
+  - id: '1110110231'
+    name: Stalled - Awaiting Direction
+    order: 10
+    class: stalled
+  - id: '1071783284'
+    name: Closed Won
+    order: 7
+    class: won
+  - id: '1071783285'
+    name: Closed Lost
+    order: 8
+    class: lost
+  - id: '1071933516'
+    name: Meeting Setup (legacy)
+    order: 1
+    class: open
+    legacy: true
+- name: Apex Scoring
+  hubspot_id: '2185337587'
+  stages:
+  - id: '3516911340'
+    name: Intro Done
+    order: 2
+    class: open
+  - id: '3516911341'
+    name: Requirement Definition
+    order: 3
+    class: open
+  - id: '3516911342'
+    name: Proposal Submitted
+    order: 5
+    class: open
+  - id: '3516911343'
+    name: POC Service Agreement
+    order: 4
+    class: open
+  - id: '3516911344'
+    name: POC
+    order: 4
+    class: open
+  - id: '3516911345'
+    name: Service Implementation Agreement
+    order: 6
+    class: open
+  - id: '3516911346'
+    name: On Hold
+    order: 9
+    class: stalled
+  - id: '3516911347'
+    name: Ghosted
+    order: 11
+    class: stalled
+  - id: '3516911348'
+    name: Closed Won
+    order: 7
+    class: won
+  - id: '3516911349'
+    name: Closed Lost
+    order: 8
+    class: lost
+  - id: '3511886557'
+    name: Archived stage 3511886557 (legacy)
+    order: null
+    class: open
+    legacy: true
+  - id: '3511886559'
+    name: Archived stage 3511886559 (legacy)
+    order: null
+    class: open
+    legacy: true
+- name: ScoreCard
+  hubspot_id: '691838056'
+  stages:
+  - id: '1012905767'
+    name: Meeting Setup
+    order: 1
+    class: open
+  - id: '1012905768'
+    name: Demo Presented
+    order: 2
+    class: open
+  - id: '1012905769'
+    name: NDA
+    order: 4
+    class: open
+  - id: '1012905770'
+    name: POC
+    order: 4
+    class: open
+  - id: '1012905771'
+    name: Proposal Stage
+    order: 5
+    class: open
+  - id: '1110595174'
+    name: Service Agreement
+    order: 6
+    class: open
+  - id: '1110595175'
+    name: On Hold - Revisit Later
+    order: 9
+    class: stalled
+  - id: '1110595176'
+    name: Stalled - Awaiting Direction
+    order: 10
+    class: stalled
+  - id: '1012905772'
+    name: Closed Won
+    order: 7
+    class: won
+  - id: '1012905773'
+    name: Closed Lost
+    order: 8
+    class: lost
+- name: Testing Bant
+  hubspot_id: '1803657938'
+  stages:
+  - id: '2881696472'
+    name: SQL — Sales Qualified Lead
+    order: 1
+    class: open
+  - id: '2881696473'
+    name: Qualified To Buy
+    order: 2
+    class: open
+  - id: '2881696474'
+    name: Presentation Scheduled
+    order: 2
+    class: open
+  - id: '2881696475'
+    name: Decision Maker Bought-In
+    order: 3
+    class: open
+  - id: '2881696476'
+    name: Contract Sent
+    order: 6
+    class: open
+  - id: '2881696477'
+    name: Closed Won
+    order: 7
+    class: won
+  - id: '2881696478'
+    name: Closed Lost
+    order: 8
+    class: lost
+- name: Archived
+  stages:
+  - id: '2414796481'
+    name: Connected (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: '2414796482'
+    name: Intro Done (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: '2414796483'
+    name: Requirement Definition (legacy)
+    order: 3
+    class: open
+    legacy: true
+  - id: '2411854570'
+    name: Proposal Submitted (legacy)
+    order: 5
+    class: open
+    legacy: true
+  - id: '2414796484'
+    name: Commercials (legacy)
+    order: 5
+    class: open
+    legacy: true
+  - id: '2414796485'
+    name: Contract (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: '2414796486'
+    name: Closed Won (legacy)
+    order: 7
+    class: won
+    legacy: true
+  - id: '2414796487'
+    name: Closed Lost (legacy)
+    order: 8
+    class: lost
+    legacy: true
+  - id: appointmentscheduled
+    name: Appointment Scheduled (default) (legacy)
+    order: 1
+    class: open
+    legacy: true
+  - id: qualifiedtobuy
+    name: Qualified To Buy (default) (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: presentationscheduled
+    name: Presentation Scheduled (default) (legacy)
+    order: 2
+    class: open
+    legacy: true
+  - id: decisionmakerboughtin
+    name: Decision Maker Bought-In (default) (legacy)
+    order: 3
+    class: open
+    legacy: true
+  - id: contractsent
+    name: Contract Sent (default) (legacy)
+    order: 6
+    class: open
+    legacy: true
+  - id: closedwon
+    name: Closed Won (default) (legacy)
+    order: 7
+    class: won
+    legacy: true
+  - id: closedlost
+    name: Closed Lost (default) (legacy)
+    order: 8
+    class: lost
+    legacy: true

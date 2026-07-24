@@ -1,0 +1,35 @@
+# Secrets — never commit
+.env
+etl_context.json
+
+# Databases (73MB+, rebuilt from HubSpot API)
+*.duckdb
+*.duckdb.wal
+*.duckdb.bak
+
+# Generated artifacts
+deals_progression_dashboard.html
+*.csv
+reports/*.md
+out/
+logs/
+.last_pulled_run
+
+# Media / screenshots
+*.jpeg
+*.jpg
+*.png
+*.heic
+*.gif
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+
+# macOS
+.DS_Store
